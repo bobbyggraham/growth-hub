@@ -780,6 +780,7 @@
     <div class="tag-row" id="tagRow">
       <span class="tag-chip active" data-filter="all">All</span>
       <a class="tag-chip wire-link" href="story/products.html" title="Products × Delivery Method — build a pitch package">Products &rarr;</a>
+      <a class="tag-chip wire-link" href="tools/current.html" title="Current: partner products, innovation and solutions">Current &rarr;</a>
       <span class="tag-chip" data-filter="proof">Results</span>
       <span class="tag-chip" data-filter="story">Who We Are</span>
       <a class="tag-chip wire-link" href="tools/plays.html" title="The Playbook — every Engage Live episode, Engage Play, and guide (Proof Builder lives here)">Plays &rarr;</a>
@@ -808,6 +809,12 @@
     <hr class="section-rule">
     <div class="grid">
 
+      <a href="tools/current.html" class="card" data-section="story" data-tags="current partners innovation solutions product drop maxlite c-max cmax lighting hvac thermostat occupancy sensor bms bacnet controls new product">
+        <div class="card-top"><span class="pill new">New</span><span class="card-date">Dec 2026</span></div>
+        <h3>Current: Partners, Innovation, Solutions</h3>
+        <p>One place to see what is new and what we offer. First up: MaxLite c-Max, where the lighting sensor can run the HVAC too.</p>
+        <span class="card-cta">Open</span>
+      </a>
       <a href="resources/connect-dont-sell.html" class="card" data-section="tools" data-tags="connect don't sell dont sell personal development dynamic magnetic authentic four voices vocal archetypes motivator educator coach friend peak end effect peak-end rule 3-2-1 three steps two ways one thing tell the time don't build the clock end state not process results spark questions follow-up questions painkiller vitamin no-sell scorecard science of people vanessa van edwards vinh giang memorable voice first ten words practice plan how to be memorable communication">
         <div class="card-top"><span class="pill new">New</span><span class="card-date">Nov 2026</span></div>
         <h3>Connect. Don&rsquo;t Sell.</h3>
@@ -1651,7 +1658,7 @@
     try { want = (new URLSearchParams(location.search).get('chip') || '').toLowerCase(); } catch (e) { return; }
     if (!want) return;
     // Retired / renamed chips keep old links working.
-    const NAV = { plays: 'tools/plays.html', products: 'story/products.html', solutions: 'story/products.html', wire: 'tools/wire.html' };
+    const NAV = { plays: 'tools/plays.html', products: 'story/products.html', solutions: 'story/products.html', wire: 'tools/wire.html', current: 'tools/current.html' };
     if (NAV[want]) { chipLinkUsed = true; location.replace(NAV[want]); return; }
     want = ({ how: 'story', growth: 'tools', development: 'tools' })[want] || want;
     const target = Array.from(chips).find(c => c.dataset.filter === want && c.style.display !== 'none');
