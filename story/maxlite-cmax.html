@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Drop 01: MaxLite c-Max</title>
+<meta name="claude:search" content="An internal FSG sales page introducing a connected lighting and HVAC controls product. A rep reads the hook, asks qualifying questions, taps a building type to see the integration path, and checks parts and order codes. Navy and gold Growth Hub styling.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0b1421;--navy:#133865;--blue:#365aa0;--steel:#718dbc;--pale:#c5d9fa;--gold:#ebb018;--gray:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',Arial,sans-serif;color:var(--deep);background:#fff;line-height:1.55;font-size:15px}
+.in{max-width:1000px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.k,button,th{font-family:'Oswald',sans-serif;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- ============ GROWTH HUB GATE ============ -->
+<style>
+  html.gh-locked > body > :not(#ghGate){display:none !important;}
+  #ghGate{position:fixed;inset:0;z-index:9999;background:linear-gradient(170deg,#0b1421 0%,#0e1f38 100%);display:flex;align-items:flex-start;justify-content:center;padding:7vh 20px 40px;overflow-y:auto;}
+  html:not(.gh-locked) #ghGate{display:none;}
+  #ghGate .gh-wrap{width:100%;max-width:640px;text-align:center;color:#fff;}
+  #ghGate .gh-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:34px;}
+  #ghGate .gh-brand svg{width:30px;height:30px;}
+  #ghGate .gh-brand span{font-family:'Oswald',Arial,sans-serif;font-weight:600;font-size:26px;letter-spacing:6px;text-transform:uppercase;}
+  #ghGate .gh-sub{font-family:'Oswald',Arial,sans-serif;font-weight:500;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#718dbc;margin-bottom:52px;}
+  #ghGate .gh-card{border:1px solid #2a4a7a;border-radius:14px;padding:44px 34px 40px;}
+  #ghGate h2{font-family:'Oswald',Arial,sans-serif;font-weight:700;font-size:28px;letter-spacing:6px;text-transform:uppercase;margin:0 0 14px;}
+  #ghGate .gh-hint{font-family:'Oswald',Arial,sans-serif;font-weight:500;font-size:17px;color:#718dbc;margin:0 0 26px;line-height:1.5;}
+  #ghGate input{width:100%;box-sizing:border-box;background:#0b1421;border:1.5px solid #2a4a7a;border-radius:10px;color:#fff;font-size:22px;letter-spacing:3px;text-align:center;padding:20px 16px;outline:none;font-family:'Open Sans',Arial,sans-serif;}
+  #ghGate input:focus{border-color:#4e84de;}
+  #ghGate button{width:100%;margin-top:18px;background:#ebb018;color:#0b1421;border:none;border-radius:10px;font-family:'Oswald',Arial,sans-serif;font-weight:700;font-size:20px;letter-spacing:1px;padding:18px;cursor:pointer;min-height:48px;}
+  #ghGate button:hover{filter:brightness(1.06);}
+  #ghGate .gh-err{color:#ebb018;font-size:13px;margin-top:14px;min-height:18px;font-family:'Oswald',Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;}
+  #ghGate .gh-shake{animation:ghshake .3s;}
+  @keyframes ghshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<div id="ghGate">
+  <div class="gh-wrap">
+    <div class="gh-brand">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><g stroke="#c5d9fa" stroke-width="14" stroke-linecap="round" stroke-opacity="0.7"><line x1="150" y1="150" x2="150" y2="50"/><line x1="150" y1="150" x2="236.6" y2="100"/><line x1="150" y1="150" x2="236.6" y2="200"/><line x1="150" y1="150" x2="150" y2="250"/><line x1="150" y1="150" x2="63.4" y2="200"/><line x1="150" y1="150" x2="63.4" y2="100"/></g><circle cx="150" cy="50" r="26" fill="#ffffff"/><circle cx="236.6" cy="100" r="26" fill="#c5d9fa"/><circle cx="236.6" cy="200" r="26" fill="#ffffff"/><circle cx="150" cy="250" r="26" fill="#c5d9fa"/><circle cx="63.4" cy="200" r="26" fill="#ffffff"/><circle cx="63.4" cy="100" r="26" fill="#c5d9fa"/><circle cx="150" cy="150" r="44" fill="#ebb018"/></svg>
+      <span>Growth Hub</span>
+    </div>
+    <div class="gh-card">
+      <h2>Passcode</h2>
+      <p class="gh-hint">This hub is for the FSG growth org and our clients. Enter the passcode to load the hub.</p>
+      <input type="password" id="ghPass" autocomplete="off" aria-label="Passcode">
+      <button id="ghGo" type="button">Enter the Hub</button>
+      <div class="gh-err" id="ghErr"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='gh-unlocked', HASH='9f966ce5fd6e1e0c881b6480785fa51a1e1d4b6d4725516b649dffb545302259';
+  function unlocked(){ try{ return sessionStorage.getItem(KEY)==='1'; }catch(e){ return false; } }
+  function remember(){ try{ sessionStorage.setItem(KEY,'1'); }catch(e){} }
+  if(!unlocked()) document.documentElement.classList.add('gh-locked');
+  function open(){ document.documentElement.classList.remove('gh-locked'); }
+  async function check(){
+    var v=document.getElementById('ghPass').value;
+    var ok=false;
+    try{
+      if(window.crypto && crypto.subtle){
+        var buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+        var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+        ok=(hex===HASH);
+      } }catch(e){}
+    if(ok){ remember(); open(); }
+    else{
+      var card=document.querySelector('#ghGate .gh-card');
+      document.getElementById('ghErr').textContent='Not it — check with your FSG contact.';
+      card.classList.remove('gh-shake'); void card.offsetWidth; card.classList.add('gh-shake');
+      document.getElementById('ghPass').value=''; document.getElementById('ghPass').focus();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    if(unlocked()) return;
+    document.getElementById('ghGo').addEventListener('click', check);
+    document.getElementById('ghPass').addEventListener('keydown', function(e){ if(e.key==='Enter') check(); });
+    setTimeout(function(){ document.getElementById('ghPass').focus(); }, 150);
+  });
+})();
+</script>
+<style>
+header{background:linear-gradient(160deg,var(--deep),var(--navy));color:#fff;border-bottom:3px solid var(--gold);padding:30px 0}
+header .in{display:grid;grid-template-columns:1fr 280px;gap:28px;align-items:center}
+.k{font-size:12px;letter-spacing:2.5px;color:var(--gold);font-weight:600;margin-bottom:6px}
+h1{font-size:clamp(30px,5.5vw,50px);line-height:1.08;margin-bottom:12px}
+header p{color:var(--pale);max-width:560px}
+header img{width:100%;height:auto}
+.draft{background:var(--gold);color:var(--deep);font-size:13px;font-weight:600;text-align:center;padding:7px 14px}
+@media(max-width:700px){header .in{grid-template-columns:1fr}header img{max-width:220px}}
+</style>
+<header><div class="in"><div>
+<p style="margin-bottom:14px;font:600 12px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase"><a href="../index.html" style="color:#c5d9fa;text-decoration:none;margin-right:18px">&larr; Growth Hub</a><a href="../tools/current.html" style="color:#c5d9fa;text-decoration:none;margin-right:18px">Current</a><a href="products.html" style="color:#c5d9fa;text-decoration:none">Products</a></p><div class="k">Product Drop 01 · MaxLite c-Max</div>
+<h1>The lighting sensor can run the HVAC too</h1>
+<p>A c-Max sensor already knows when a space is empty. A compatible thermostat or building management system (BMS) can use that signal to set back heating and cooling.</p>
+</div><img src="../assets/maxlite/thermostat.png" alt="MaxLite NTX1 smart thermostat in white and black"></div></header>
+<style>
+section.in{padding-top:34px}
+h2{font-size:23px;color:var(--navy);margin-bottom:14px}
+.ask{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;counter-reset:q}
+.ask div{background:var(--deep);color:#fff;border-radius:8px;padding:16px 18px}
+.ask b{display:block;margin-bottom:4px}
+.ask span{display:block;color:var(--pale);font-size:13px}
+@media(max-width:620px){.ask{grid-template-columns:1fr}}
+</style>
+<section class="in"><div class="k">Step 1</div><h2>Ask it first</h2>
+<div class="ask">
+<div><b>What heats and cools the space?</b><span>PTAC and rooftop units are the place to start.</span></div>
+<div><b>Do you have a building management system? Who runs it?</b><span>A BMS means BACnet and a controls partner.</span></div>
+<div><b>Does the unit take 24 V control or a wired occupancy input?</b><span>This decides which path can work.</span></div>
+<div><b>What lighting controls are in place or planned?</b><span>Direct-to-thermostat needs a compatible Silvair network.</span></div>
+</div></section>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:20px;padding:7px 15px;font-size:13px;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.path{border:1px solid var(--gray);border-left:5px solid var(--gold);border-radius:8px;padding:18px 20px}
+.path h3{color:var(--blue);font-size:18px;margin-bottom:6px}
+</style>
+<section class="in"><div class="k">Step 2</div><h2>Pick the path by building</h2>
+<div class="tabs" id="tabs"></div>
+<div class="path" aria-live="polite"><div class="k" id="eq" style="color:var(--blue)"></div><h3 id="way"></h3><p id="note"></p></div></section>
+<style>
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:500;font-size:13px;padding:9px 12px}
+td{padding:9px 12px;border-bottom:1px solid var(--gray);vertical-align:top}
+td:first-child{font-weight:600}
+h3.t{font-size:15px;color:var(--navy);margin:20px 0 8px}
+.fine{font-size:13px;color:#46556f;margin-top:10px}
+@media(max-width:620px){table{font-size:12.5px}th,td{padding:7px 6px;overflow-wrap:anywhere}}
+</style>
+<section class="in"><div class="k">Step 3</div><h2>The parts</h2>
+<h3 class="t">Three ways to connect</h3>
+<div class="scroll"><table><tr><th>Path</th><th>Equipment</th><th>Where it fits</th></tr>
+<tr><td>Dry-contact relay</td><td>c-Max Network NPP-PL20A (109329)</td><td>Controller or thermostat with a wired occupancy input</td></tr>
+<tr><td>Direct Bluetooth NLC</td><td>Silvair occupancy sensors + NTX1 thermostat</td><td>Retrofits with supported 24 V equipment</td></tr>
+<tr><td>BACnet/IP to the BMS</td><td>Silvair BACNETGW-SL</td><td>Sites that manage VAV or ventilation through a BMS</td></tr></table></div>
+<p class="fine">c-Max Network sites that need Modbus TCP/IP or a REST API: specify the NN-BRG01 bridge (109419).</p>
+<h3 class="t">NTX1 thermostat</h3>
+<div class="scroll"><table><tr><th>Finish</th><th>Model</th><th>Order code</th></tr>
+<tr><td>White</td><td>NTX1-WIFIW-SL</td><td>114641</td></tr><tr><td>Black</td><td>NTX1-WIFIB-SL</td><td>115751</td></tr></table></div>
+<p class="fine">24 VAC. Conventional up to 2 heat / 2 cool; heat pump up to 3 heat / 2 cool. 2.4 GHz Wi-Fi. 1-year warranty. Optional cloud multi-site management needs a subscription.</p>
+<h3 class="t">Silvair occupancy sensors</h3>
+<div class="scroll"><table><tr><th>Model</th><th>Order code</th><th>Use</th></tr>
+<tr><td>NN-RTPSW-SL</td><td>110431</td><td>Indoor rectangular, daylight harvesting</td></tr>
+<tr><td>NN-RDMSW-SL</td><td>105905</td><td>Indoor round, daylight harvesting</td></tr>
+<tr><td>NN-RDMPB-SL</td><td>112635</td><td>Bronze indoor/outdoor round, on/off photocell</td></tr>
+<tr><td>CNSL-PSW-SL</td><td>111145</td><td>Low-voltage ceiling (Controls Ready fixture or PPA-06A power pack, 110750)</td></tr>
+<tr><td>CNSU-PSW-SL</td><td>112932</td><td>120 to 277 V ceiling with 5 A relay</td></tr></table></div></section>
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:10px;padding:18px 20px;border:1px solid var(--gray)}
+.box.warn{background:#fff8e6;border-color:var(--gold)}
+.box h3{font-size:16px;color:var(--navy);margin-bottom:8px}
+.box li{margin:0 0 6px 18px;font-size:14px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+</style>
+<section class="in"><div class="k">Step 4</div><h2>Quote it right</h2><div class="two">
+<div class="box"><h3>Put it in the scope</h3><ul>
+<li><b>Turn setback on.</b> Soft Setback and Occupied Recovery ship off, so include commissioning.</li>
+<li>Map each HVAC zone to its lighting zones.</li>
+<li>Name who owns controls integration, site IT and Wi-Fi access.</li>
+<li>Test occupied, vacant and after-hours response.</li></ul></div>
+<div class="box warn"><h3>Don't promise</h3><ul>
+<li>A savings percentage or payback.</li>
+<li>Dates or features that are not shipping yet.</li>
+<li>Rebate eligibility before checking the site's utility program.</li>
+<li>Compatibility before the equipment is verified.</li></ul></div></div></section>
+<section class="in"><div class="k">Show and send</div><h2>Deck and client PDFs</h2><p><a class="dl" href="maxlite-cmax-deck.html">Open the deck (press N for notes)</a><a class="dl" href="../assets/maxlite/FSG_cMax_Lighting_HVAC_Deck.pdf" download>Client deck PDF</a><a class="dl" href="../assets/maxlite/FSG_cMax_One_Pager.pdf" download>Client one-pager PDF</a><a class="dl" href="products.html?line=lighting">Build it into a pitch PDF</a></p><style>.dl{display:inline-block;margin:0 10px 10px 0;background:var(--navy);color:#fff;text-decoration:none;border-radius:6px;padding:10px 16px;font:600 14px Oswald;text-transform:uppercase}</style></section>
+<style>
+.next{background:var(--deep);color:#fff;margin-top:36px;padding:28px 0;border-top:3px solid var(--gold)}
+.next ol{margin-left:18px}.next li{margin-bottom:6px;color:var(--pale)}.next b{color:#fff}
+</style>
+<div class="next"><div class="in"><div class="k">Your move</div><h2 style="color:#fff">Pick one site with no BMS</h2><ol>
+<li><b>Document it:</b> fixture schedule, floor plan, HVAC equipment, lighting platform.</li>
+<li><b>Send the one-pager</b> with the client deck.</li>
+<li><b>Log it in Engage</b> with the customer's problem in their words.</li>
+<li><b>Product help and rush quotes:</b> David Burrough.</li></ol></div></div>
+<script>
+const B=[['Hospitality','PTAC per room','Direct Bluetooth NLC','Needs a compatible 24 V PTAC.'],
+['Retail','Rooftop unit (RTU)','Direct Bluetooth NLC or dry contact','Check the thermostat or controller inputs first.'],
+['K–12','RTU and/or VAV','Direct Bluetooth NLC or BACnet/IP','Use BACnet/IP where the BMS runs the equipment.'],
+['Warehouse','RTU or evaporative cooling','Dry contact','Needs a compatible occupied/vacant input.'],
+['Office','VAV and chiller','BACnet/IP to the BMS','Agree on a BMS point list up front.'],
+['Healthcare','AHU or VRF','Evaluate BACnet/IP','Bring in the BMS and mechanical controls teams.']];
+const t=document.getElementById('tabs');
+function pick(i){const b=B[i];eq.textContent=b[1];way.textContent=b[2];note.textContent=b[3];[...t.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i))}
+B.forEach((b,i)=>{const x=document.createElement('button');x.type='button';x.textContent=b[0];x.onclick=()=>pick(i);t.appendChild(x)});pick(0);
+</script>
+</body>
+</html>
